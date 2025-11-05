@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Interview Mastery Coach</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+      /*
+        Neurodesign-Driven Theming System & UI Polish
+        - This CSS has been refactored to embody the principles of confidence, clarity, and focus.
+        - A full design system with typography, spacing, and component styles is defined below.
+      */
+      
+      :root {
+        /* Radii & Shadows */
+        --radius-sm: 0.375rem; /* 6px */
+        --radius-md: 0.5rem;   /* 8px */
+        --radius-lg: 0.75rem;  /* 12px */
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+        /* Typography */
+        --font-sans: 'Inter', sans-serif;
+        --font-serif: 'Lora', serif;
+        --fs-xs: 0.75rem;   /* 12px */
+        --fs-sm: 0.875rem;  /* 14px */
+        --fs-base: 1rem;    /* 16px */
+        --fs-lg: 1.125rem;  /* 18px */
+        --fs-xl: 1.25rem;   /* 20px */
+        --fs-2xl: 1.5rem;   /* 24px */
+        --fs-3xl: 1.875rem; /* 30px */
+        --fs-4xl: 2.25rem;  /* 36px */
+
+        /* Transitions */
+        --transition-fast: all 0.2s ease-in-out;
+        --transition-base: all 0.3s ease-in-out;
+      }
+
+      /* Base Body Styles */
+      body {
+        font-family: var(--font-sans);
+        transition: background-color 0.5s, color 0.5s;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      @keyframes gradient-animation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      /* Theme 1: Dark Neural (Default) */
+      body[data-theme='dark-neural'] {
+        --color-bg-primary: #0A091A;
+        --color-bg-primary-animated: linear-gradient(-45deg, #0A091A, #110E2E, #0A091A, #1D1A3D);
+        --color-text-primary: #E0E0E0;
+        --color-text-secondary: #a0aec0;
+        --color-bg-card: rgba(26, 25, 42, 0.7);
+        --color-bg-card-secondary: #1F1D33;
+        --color-bg-hover: #3D3B54;
+        --color-border-primary: rgba(61, 59, 84, 0.7);
+        --color-bg-header: rgba(10, 9, 26, 0.6);
+        --color-accent-primary: #00D9FF;   /* Cyan */
+        --color-accent-secondary: #DA00FF; /* Magenta/Purple */
+        --color-accent-success: #00FF85;   /* Bright Green */
+        --color-text-cta: #0A091A;
+      }
+      body[data-theme='dark-neural'].animated-bg {
+        background-size: 400% 400%;
+        background-image: var(--color-bg-primary-animated);
+        animation: gradient-animation 20s ease infinite;
+      }
+
+      /* Theme 2: Fire Dominance */
+      body[data-theme='fire-dominance'] {
+        --color-bg-primary: #1A0B00;
+        --color-text-primary: #FFF2D8;
+        --color-text-secondary: #d1c0a8;
+        --color-bg-card: rgba(45, 10, 10, 0.7);
+        --color-bg-card-secondary: #5C0000;
+        --color-bg-hover: #7A0000;
+        --color-border-primary: rgba(122, 0, 0, 0.7);
+        --color-bg-header: rgba(26, 11, 0, 0.6);
+        --color-accent-primary: #FF6B35;   /* Orange */
+        --color-accent-secondary: #FFD700; /* Gold */
+        --color-accent-success: #A8C256;   /* Warm Green */
+        --color-text-cta: #1A0B00;
+      }
+
+      /* Theme 3: Calm Mastery */
+      body[data-theme='calm-mastery'] {
+        --color-bg-primary: #F5F8FA;
+        --color-text-primary: #334E68;
+        --color-text-secondary: #627D98;
+        --color-bg-card: rgba(255, 255, 255, 0.8);
+        --color-bg-card-secondary: #F0F4F8;
+        --color-bg-hover: #E0E7ED;
+        --color-border-primary: #D9E2EC;
+        --color-bg-header: rgba(245, 248, 250, 0.7);
+        --color-accent-primary: #4A90E2;   /* Calming Blue */
+        --color-accent-secondary: #FF8C69; /* Soft Coral */
+        --color-accent-success: #66CDAA;   /* Seafoam Green */
+        --color-text-cta: #FFFFFF;
+      }
+
+      /* Theme 4: Shadow Stealth */
+      body[data-theme='shadow-stealth'] {
+        --color-bg-primary: #121212;
+        --color-text-primary: #C3C3C3;
+        --color-text-secondary: #888888;
+        --color-bg-card: rgba(30, 30, 30, 0.7);
+        --color-bg-card-secondary: #222;
+        --color-bg-hover: #333;
+        --color-border-primary: rgba(68, 68, 68, 0.7);
+        --color-bg-header: rgba(18, 18, 18, 0.6);
+        --color-accent-primary: #39FF14;   /* Neon Green */
+        --color-accent-secondary: #FF4500; /* Sharp Red-Orange */
+        --color-accent-success: #39FF14;   /* Neon Green */
+        --color-text-cta: #000000;
+      }
+
+      /* Applying Theme Colors */
+      body {
+        background-color: var(--color-bg-primary);
+        color: var(--color-text-primary);
+      }
+
+      /* General UI Components & Polish */
+      .font-serif { font-family: var(--font-serif); }
+      .font-sans { font-family: var(--font-sans); }
+
+      /* Confident Card Style */
+      .content-card {
+        background-color: var(--color-bg-card);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--color-border-primary);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition-base);
+      }
+      .content-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      }
+      
+      /* Accessible Focus State */
+      *:focus-visible {
+        outline: 2px solid var(--color-accent-primary);
+        outline-offset: 2px;
+        border-radius: var(--radius-sm);
+      }
+
+      /* Pulsing Dot for Live Indicators */
+      .pulsating-dot { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+      @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: .5; }
+      }
+
+      /* Night Mode Overlay */
+      #night-mode-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 165, 0, 0.15); /* Amber overlay */
+        pointer-events: none;
+        z-index: 9998;
+        mix-blend-mode: multiply;
+      }
+      
+      /* Print-specific styles for Resume PDF export */
+      @media print {
+        body * { visibility: hidden; }
+        .printable-resume, .printable-resume * { visibility: visible; }
+        .printable-resume {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          margin: 0;
+          padding: 20px;
+          box-shadow: none;
+          border: none;
+          font-size: 10pt;
+          color: black;
+        }
+         .printable-resume .non-printable { display: none !important; }
+         .printable-resume header { padding-bottom: 1rem; margin-bottom: 2rem; }
+         .printable-resume h1 { font-size: 2.5rem; }
+         .printable-resume h2 { font-size: 1.25rem; }
+         .printable-resume main { gap: 2rem; }
+         .printable-resume a { color: #0A1F44; text-decoration: none; }
+      }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.28.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.552.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body data-theme="dark-neural">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

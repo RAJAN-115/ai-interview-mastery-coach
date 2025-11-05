@@ -1,0 +1,9 @@
+{
+  "name": "AI Interview Mastery Coach",
+  "description": "An advanced web application that provides a comprehensive framework for mastering telephonic interviews, enhanced with AI-powered tools for mock interviews, answer practice, and strategic preparation using Gemini.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation",
+    "camera"
+  ]
+}
